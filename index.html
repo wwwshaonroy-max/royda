@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>ROY Gaming - Game Analytics Platform</title>
+    <meta
+      name="description"
+      content="Advanced game data analytics and performance insights platform with real-time game data scraping and AI-powered insights"
+    />
+    <meta name="keywords" content="gaming, analytics, AI, data scraping, real-time, ROY, dashboard" />
+    <meta name="author" content="ROY Gaming Technologies" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#06b6d4" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ROY Gaming" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/webp" href="https://cdn.builder.io/api/v1/image/assets%2F936443ff08cd4007a92eadc9b6c3a8e7%2Ff26614ed21bd401d85a9ed7c96331754?format=webp&width=32" />
+    <link rel="apple-touch-icon" href="https://cdn.builder.io/api/v1/image/assets%2F936443ff08cd4007a92eadc9b6c3a8e7%2Ff26614ed21bd401d85a9ed7c96331754?format=webp&width=180" />
+    <link rel="mask-icon" href="https://cdn.builder.io/api/v1/image/assets%2F936443ff08cd4007a92eadc9b6c3a8e7%2Ff26614ed21bd401d85a9ed7c96331754?format=webp&width=32" color="#06b6d4" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.builder.io" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ROY Gaming Analytics" />
+    <meta property="og:description" content="Advanced game data analytics and performance insights platform" />
+    <meta property="og:image" content="https://cdn.builder.io/api/v1/image/assets%2F936443ff08cd4007a92eadc9b6c3a8e7%2Ff26614ed21bd401d85a9ed7c96331754?format=webp&width=1200" />
+    <meta property="og:url" content="https://roy-gaming.netlify.app" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ROY Gaming Analytics" />
+    <meta name="twitter:description" content="Advanced game data analytics platform" />
+    <meta name="twitter:image" content="https://cdn.builder.io/api/v1/image/assets%2F936443ff08cd4007a92eadc9b6c3a8e7%2Ff26614ed21bd401d85a9ed7c96331754?format=webp&width=1200" />
+
+    <script>
+      // Ensure dark mode is applied immediately
+      document.documentElement.classList.add("dark");
+
+      // Register Service Worker for PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+
+      // Install prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // Show install button
+        const installBtn = document.getElementById('install-btn');
+        if (installBtn) {
+          installBtn.style.display = 'block';
+        }
+      });
+
+      // Performance monitoring
+      window.addEventListener('load', () => {
+        if ('performance' in window) {
+          setTimeout(() => {
+            const perfData = performance.getEntriesByType('navigation')[0];
+            console.log('Page load time:', perfData.loadEventEnd - perfData.fetchStart, 'ms');
+          }, 0);
+        }
+      });
+    </script>
+  </head>
+
+  <body class="dark">
+    <div id="root"></div>
+    <script type="module" src="/client/App.tsx"></script>
+  </body>
+</html>
